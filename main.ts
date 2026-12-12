@@ -37,6 +37,8 @@ function isErrorMessage(text: string): boolean {
   if (!/tomorrow\.$/.test(text)) return false;
   // Deadpan, like a real system message: no exclamation marks.
   if (/!/.test(text)) return false;
+  // The code must be a plausible HTTP status, not a random number.
+  if (!/^Error [45]\d\d:/.test(text)) return false;
   return true;
 }
 
